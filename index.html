@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>91 Club - Color Prediction Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>91 Club — Color Prediction Demo</h1>
+      <div class="meta">
+        <span id="usernameDisplay">User: <strong id="username">DemoUser</strong></span>
+        <button id="changeUserBtn">Change User</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="balance-card">
+        <div>Demo Balance</div>
+        <div id="balance">₹10,000</div>
+      </section>
+
+      <section class="game-card">
+        <h2>Place a Bet</h2>
+
+        <div class="bet-row">
+          <label>Bet Amount</label>
+          <input id="betAmount" type="number" min="1" step="1" value="100">
+        </div>
+
+        <div class="bet-row choices">
+          <div>
+            <div class="label">Big / Small</div>
+            <button class="choice" data-type="size" data-value="big">Big ( >5 )</button>
+            <button class="choice" data-type="size" data-value="small">Small ( ≤5 )</button>
+          </div>
+
+          <div>
+            <div class="label">Number (1–10)</div>
+            <div id="numberChoices" class="numbers">
+              <!-- numbers injected by JS -->
+            </div>
+          </div>
+
+          <div>
+            <div class="label">Color</div>
+            <button class="choice color" data-type="color" data-value="red">Red</button>
+            <button class="choice color" data-type="color" data-value="green">Green</button>
+            <button class="choice color" data-type="color" data-value="violet">Violet</button>
+          </div>
+        </div>
+
+        <div class="bet-row">
+          <label>Mode</label>
+          <select id="modeSelect">
+            <option value="random">Random Result</option>
+            <option value="manual">Manual (set result for testing)</option>
+          </select>
+          <div id="manualControls" class="hidden">
+            <label>Manual Result:</label>
+            <input id="manualNumber" type="number" min="1" max="10" value="7">
+            <select id="manualColor">
+              <option value="red">Red</option>
+              <option value="green">Green</option>
+              <option value="violet">Violet</option>
+            </select>
+            <button id="setManualBtn">Set</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="placeBetBtn">Place Bet</button>
+          <button id="resetDemoBtn" class="danger">Reset Demo</button>
+        </div>
+
+        <div id="message" class="message"></div>
+      </section>
+
+      <section class="history-card">
+        <h3>Last Results (Demo)</h3>
+        <ul id="historyList"></ul>
+      </section>
+    </main>
+
+    <footer>Made for demo — not for real betting. Demo account only.</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

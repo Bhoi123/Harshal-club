@@ -1,0 +1,65 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#ff4d6d;
+  --muted:#9aa4b2;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  background:linear-gradient(180deg,#061428 0%, #071028 100%);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.container{
+  max-width:980px;
+  margin:22px auto;
+  padding:20px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+h1{margin:0;font-size:20px;letter-spacing:0.4px}
+.meta{display:flex;gap:10px;align-items:center}
+.meta button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:6px 8px;border-radius:8px;color:var(--muted)}
+.balance-card{
+  background:var(--card);
+  padding:18px;border-radius:12px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center
+}
+.balance-card div:first-child{color:var(--muted)}
+.balance-card #balance{font-weight:700;font-size:20px}
+
+.game-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:18px;border-radius:12px;margin-bottom:14px;border:1px solid rgba(255,255,255,0.03)
+}
+.bet-row{display:flex;gap:12px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.bet-row label{min-width:110px;color:var(--muted)}
+input[type=number], select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+.choice{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);cursor:pointer;margin:4px;min-width:90px}
+.choice.selected{outline:2px solid rgba(255,255,255,0.06);transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+.choice.color[data-value="red"]{border-left:5px solid #ff4d6d}
+.choice.color[data-value="green"]{border-left:5px solid #4de08a}
+.choice.color[data-value="violet"]{border-left:5px solid #9b7cff}
+
+.numbers{display:flex;flex-wrap:wrap;max-width:300px}
+.numbers button{min-width:46px;padding:8px;margin:4px;border-radius:6px}
+
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent),#ff7a9a);color:#061428;font-weight:600}
+.actions .danger{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+.hidden{display:none}
+.message{margin-top:10px;color:var(--muted);min-height:20px}
+
+.history-card{background:var(--card);padding:12px;border-radius:10px}
+.history-card ul{list-style:none;padding:0;margin:0;max-height:180px;overflow:auto}
+.history-card li{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between}
+
+footer{margin-top:14px;color:var(--muted);font-size:12px;text-align:center}
